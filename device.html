@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Device - IT Campus</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+  --navy:   #0f172a;
+  --navy2:  #1e293b;
+  --blue:   #2563eb;
+  --accent: #38bdf8;
+  --border: #e2e8f0;
+  --text:   #1e293b;
+  --muted:  #64748b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: #f0f6ff;
+  color: var(--text);
+  transition: background .3s, color .3s;
+}
+
+/* SIDEBAR */
+.sidebar {
+  position: fixed;
+  width: 240px;
+  height: 100vh;
+  background: var(--navy);
+  padding: 28px 20px;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-right: 1px solid rgba(255,255,255,0.05);
+  z-index: 100;
+}
+
+.logo {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: 1.5px;
+  text-align: center;
+  padding: 10px 0 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  margin-bottom: 10px;
+}
+
+.sidebar a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #94a3b8;
+  text-decoration: none;
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all .2s;
+}
+
+.sidebar a:hover { background: rgba(37,99,235,0.18); color: #fff; }
+
+.sidebar a.active {
+  background: var(--blue);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(37,99,235,0.35);
+}
+
+.sidebar a i { font-size: 16px; }
+
+/* MAIN */
+.main {
+  margin-left: 240px;
+  padding: 36px 32px;
+  min-height: 100vh;
+}
+
+/* PAGE HEADER */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.page-header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.page-icon {
+  width: 46px;
+  height: 46px;
+  background: linear-gradient(135deg, var(--blue), var(--accent));
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  color: white;
+  box-shadow: 0 6px 16px rgba(37,99,235,0.3);
+  flex-shrink: 0;
+}
+
+.page-title { font-size: 20px; font-weight: 800; color: var(--navy); margin: 0; transition: color .3s; }
+.page-sub   { font-size: 13px; color: var(--muted); margin: 2px 0 0; }
+
+/* DARK MODE BUTTON */
+.btn-darkmode {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: white;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s;
+  box-shadow: 0 2px 8px rgba(15,23,42,0.06);
+}
+
+.btn-darkmode:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+  background: #eff6ff;
+}
+
+/* DEVICE CARD */
+.device-card {
+  background: white;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 20px rgba(15,23,42,0.06);
+  overflow: hidden;
+  transition: transform .25s, box-shadow .25s, background .3s, border .3s;
+}
+
+.device-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 32px rgba(15,23,42,0.12);
+}
+
+.device-card-header {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  padding: 18px 20px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.device-icon {
+  width: 40px;
+  height: 40px;
+  background: rgba(56,189,248,0.18);
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.device-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: white;
+  margin: 0;
+}
+
+.device-card-body {
+  padding: 18px 20px;
+  transition: background .3s;
+}
+
+.device-desc {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 16px;
+  line-height: 1.6;
+}
+
+/* BADGE */
+.badge-ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #dcfce7;
+  color: #166534;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* STOK BOX */
+.stok-box {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  transition: background .3s, border .3s;
+}
+
+.stok-label { font-size: 12px; color: var(--muted); font-weight: 500; margin: 0; }
+.stok-num   { font-size: 22px; font-weight: 800; color: var(--blue); line-height: 1; }
+.stok-unit  { font-size: 11px; color: var(--muted); font-weight: 500; }
+
+/* ═══════════════════
+   DARK MODE
+═══════════════════ */
+body.dark { background: #0a0f1e; color: #e2e8f0; }
+
+body.dark .page-title { color: #f1f5f9; }
+
+body.dark .btn-darkmode {
+  background: #1e293b;
+  border-color: #334155;
+  color: #e2e8f0;
+}
+
+body.dark .btn-darkmode:hover {
+  background: #1e3a8a;
+  border-color: var(--blue);
+  color: #fff;
+}
+
+body.dark .device-card {
+  background: #1e293b;
+  border-color: #334155;
+  box-shadow: none;
+}
+
+body.dark .device-card-body { background: #1e293b; }
+body.dark .device-desc { color: #94a3b8; }
+
+body.dark .stok-box {
+  background: rgba(37,99,235,0.1);
+  border-color: #334155;
+}
+
+body.dark .badge-ok {
+  background: rgba(22,163,74,0.15);
+  color: #4ade80;
+}
+
+
+/* LOGOUT */
+.sidebar-bottom {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.btn-logout {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: none;
+  background: rgba(239,68,68,0.1);
+  color: #f87171;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s;
+  text-align: left;
+}
+
+.btn-logout:hover {
+  background: rgba(239,68,68,0.22);
+  color: #fca5a5;
+}
+
+.btn-logout i { font-size: 16px; }
+
+
+/* LOGOUT MODAL */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(4px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s;
+}
+
+.modal-overlay.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal-box {
+  background: white;
+  border-radius: 20px;
+  padding: 32px 28px;
+  width: 100%;
+  max-width: 360px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.2);
+  transform: translateY(20px) scale(0.97);
+  transition: transform .25s;
+}
+
+.modal-overlay.show .modal-box {
+  transform: translateY(0) scale(1);
+}
+
+.modal-icon {
+  width: 60px;
+  height: 60px;
+  background: rgba(239,68,68,0.1);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  color: #ef4444;
+  margin: 0 auto 18px;
+}
+
+.modal-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--navy);
+  margin: 0 0 8px;
+}
+
+.modal-desc {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 24px;
+  line-height: 1.6;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-cancel-modal {
+  flex: 1;
+  padding: 11px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: #f8fafc;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s;
+}
+
+.btn-cancel-modal:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+  background: #eff6ff;
+}
+
+.btn-confirm-logout {
+  flex: 1;
+  padding: 11px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .2s;
+  box-shadow: 0 4px 14px rgba(239,68,68,0.35);
+}
+
+.btn-confirm-logout:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(239,68,68,0.4);
+}
+
+/* Dark mode modal */
+body.dark .modal-box {
+  background: #1e293b;
+  border: 1px solid #334155;
+}
+
+body.dark .modal-title { color: #f1f5f9; }
+body.dark .modal-desc  { color: #94a3b8; }
+
+body.dark .btn-cancel-modal {
+  background: #0f172a;
+  border-color: #334155;
+  color: #cbd5e1;
+}
+
+body.dark .btn-cancel-modal:hover {
+  border-color: var(--blue);
+  color: #93c5fd;
+  background: rgba(37,99,235,0.1);
+}
+
+</style>
+</head>
+<body>
+
+
+<!-- LOGOUT MODAL -->
+<div class="modal-overlay" id="logoutModal">
+  <div class="modal-box">
+    <div class="modal-icon"><i class="bi bi-box-arrow-left"></i></div>
+    <p class="modal-title">Yakin mau keluar?</p>
+    <p class="modal-desc">Kamu akan keluar dari sistem dan harus login kembali untuk mengakses dashboard.</p>
+    <div class="modal-actions">
+      <button class="btn-cancel-modal" onclick="closeLogoutModal()">Batal</button>
+      <button class="btn-confirm-logout" onclick="confirmLogout()">Ya, Logout</button>
+    </div>
+  </div>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class=<i class=</i> IT CAMPUS</div>
+  <a href="index.html"><i class="bi bi-grid-1x2"></i> Dashboard</a>
+  <a href="device.html" class="active"><i class="bi bi-laptop"></i> Device</a>
+  <a href="peminjaman.html"><i class="bi bi-journal-check"></i> Peminjaman</a>
+  <a href="pengembalian.html"><i class="bi bi-arrow-return-left"></i> Pengembalian</a>
+  <div class="sidebar-bottom">
+    <button class="btn-logout" onclick="logout()">
+      <i class="bi bi-box-arrow-left"></i> Logout
+    </button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <div class="page-header">
+    <div class="page-header-left">
+      <div class="page-icon"><i class="bi bi-laptop"></i></div>
+      <div>
+        <h5 class="page-title">Daftar Device</h5>
+        <p class="page-sub">Informasi stok perangkat Fakultas IT</p>
+      </div>
+    </div>
+    <button class="btn-darkmode" id="btnDark">
+      <i class="bi bi-moon-fill" id="iconDark"></i>
+      <span id="labelDark">Dark Mode</span>
+    </button>
+  </div>
+
+  <div class="row g-4">
+
+    <div class="col-md-4">
+      <div class="device-card">
+        <div class="device-card-header">
+          <div class="device-icon"><i class="bi bi-projector"></i></div>
+          <h6 class="device-name">Infocus</h6>
+        </div>
+        <div class="device-card-body">
+          <span class="badge-ok"><i class="bi bi-circle-fill" style="font-size:8px"></i> Tersedia</span>
+          <p class="device-desc mt-3">Proyektor kelas untuk presentasi dan kegiatan belajar mengajar.</p>
+          <div class="stok-box">
+            <div><p class="stok-label">Stok Tersedia</p><p class="stok-unit">unit</p></div>
+            <span class="stok-num">200</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="device-card">
+        <div class="device-card-header">
+          <div class="device-icon"><i class="bi bi-cable-horizontal"></i></div>
+          <h6 class="device-name">Kabel HDMI</h6>
+        </div>
+        <div class="device-card-body">
+          <span class="badge-ok"><i class="bi bi-circle-fill" style="font-size:8px"></i> Tersedia</span>
+          <p class="device-desc mt-3">Kabel display untuk monitor dan proyektor di ruang kelas.</p>
+          <div class="stok-box">
+            <div><p class="stok-label">Stok Tersedia</p><p class="stok-unit">unit</p></div>
+            <span class="stok-num">200</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="device-card">
+        <div class="device-card-header">
+          <div class="device-icon"><i class="bi bi-camera"></i></div>
+          <h6 class="device-name">Kamera</h6>
+        </div>
+        <div class="device-card-body">
+          <span class="badge-ok"><i class="bi bi-circle-fill" style="font-size:8px"></i> Tersedia</span>
+          <p class="device-desc mt-3">Kamera dokumentasi untuk kegiatan dan acara kampus.</p>
+          <div class="stok-box">
+            <div><p class="stok-label">Stok Tersedia</p><p class="stok-unit">unit</p></div>
+            <span class="stok-num">200</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="device-card">
+        <div class="device-card-header">
+          <div class="device-icon"><i class="bi bi-pen"></i></div>
+          <h6 class="device-name">Spidol</h6>
+        </div>
+        <div class="device-card-body">
+          <span class="badge-ok"><i class="bi bi-circle-fill" style="font-size:8px"></i> Tersedia</span>
+          <p class="device-desc mt-3">Whiteboard marker untuk kebutuhan penulisan di papan kelas.</p>
+          <div class="stok-box">
+            <div><p class="stok-label">Stok Tersedia</p><p class="stok-unit">unit</p></div>
+            <span class="stok-num">200</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="device-card">
+        <div class="device-card-header">
+          <div class="device-icon"><i class="bi bi-plug"></i></div>
+          <h6 class="device-name">Kabel Sambung</h6>
+        </div>
+        <div class="device-card-body">
+          <span class="badge-ok"><i class="bi bi-circle-fill" style="font-size:8px"></i> Tersedia</span>
+          <p class="device-desc mt-3">Power extension listrik untuk kebutuhan operasional ruang kelas.</p>
+          <div class="stok-box">
+            <div><p class="stok-label">Stok Tersedia</p><p class="stok-unit">unit</p></div>
+            <span class="stok-num">200</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const btnDark   = document.getElementById('btnDark');
+  const iconDark  = document.getElementById('iconDark');
+  const labelDark = document.getElementById('labelDark');
+
+  if (localStorage.getItem('darkmode') === 'true') {
+    document.body.classList.add('dark');
+    iconDark.className    = 'bi bi-sun-fill';
+    labelDark.textContent = 'Light Mode';
+  }
+
+  btnDark.addEventListener('click', () => {
+    const isDark = document.body.classList.toggle('dark');
+    localStorage.setItem('darkmode', isDark);
+    iconDark.className    = isDark ? 'bi bi-sun-fill'  : 'bi bi-moon-fill';
+    labelDark.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+  });
+
+  function logout() {
+    document.getElementById('logoutModal').classList.add('show');
+  }
+
+  function closeLogoutModal() {
+    document.getElementById('logoutModal').classList.remove('show');
+  }
+
+  function confirmLogout() {
+    localStorage.removeItem('nama');
+    localStorage.removeItem('kelas');
+    localStorage.removeItem('jurusan');
+    window.location.href = 'login.html';
+  }
+
+  // Tutup modal kalau klik overlay
+  document.getElementById('logoutModal').addEventListener('click', function(e) {
+    if (e.target === this) closeLogoutModal();
+  });
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard - IT Campus</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+  --navy:   #0f172a;
+  --navy2:  #1e293b;
+  --blue:   #2563eb;
+  --accent: #38bdf8;
+  --border: #e2e8f0;
+  --text:   #1e293b;
+  --muted:  #64748b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: #f0f6ff;
+  color: var(--text);
+  transition: background .3s, color .3s;
+}
+
+/* SIDEBAR */
+.sidebar {
+  position: fixed;
+  width: 240px;
+  height: 100vh;
+  background: var(--navy);
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-right: 1px solid rgba(255,255,255,0.05);
+  z-index: 100;
+}
+
+.logo {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: 1.5px;
+  text-align: center;
+  padding: 10px 0 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  margin-bottom: 10px;
+}
+
+.sidebar a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #94a3b8;
+  text-decoration: none;
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all .2s;
+}
+
+.sidebar a:hover { background: rgba(37,99,235,0.18); color: #fff; }
+
+.sidebar a.active {
+  background: var(--blue);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(37,99,235,0.35);
+}
+
+.sidebar a i { font-size: 16px; }
+
+/* MAIN */
+.main {
+  margin-left: 240px;
+  padding: 36px 32px;
+  min-height: 100vh;
+}
+
+/* PAGE HEADER */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.page-header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.page-icon {
+  width: 46px;
+  height: 46px;
+  background: linear-gradient(135deg, var(--blue), var(--accent));
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  color: white;
+  box-shadow: 0 6px 16px rgba(37,99,235,0.3);
+  flex-shrink: 0;
+}
+
+.page-title { font-size: 20px; font-weight: 800; color: var(--navy); margin: 0; }
+.page-sub   { font-size: 13px; color: var(--muted); margin: 2px 0 0; }
+
+/* DARK MODE BUTTON */
+.btn-darkmode {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: white;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s;
+  box-shadow: 0 2px 8px rgba(15,23,42,0.06);
+}
+
+.btn-darkmode:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+  background: #eff6ff;
+}
+
+/* WELCOME BANNER */
+.banner {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1e40af 100%);
+  border-radius: 20px;
+  padding: 30px 32px;
+  margin-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.banner::before {
+  content: '';
+  position: absolute;
+  width: 260px; height: 260px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(56,189,248,0.1);
+  top: -80px; right: 80px;
+}
+
+.banner::after {
+  content: '';
+  position: absolute;
+  width: 160px; height: 160px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(56,189,248,0.08);
+  bottom: -50px; right: 20px;
+}
+
+.banner-left h2 {
+  font-size: 22px;
+  font-weight: 800;
+  color: white;
+  margin: 0 0 6px;
+}
+
+.banner-left p {
+  font-size: 13px;
+  color: #94a3b8;
+  margin: 0;
+}
+
+.banner-tags {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.banner-tag {
+  background: rgba(56,189,248,0.12);
+  border: 1px solid rgba(56,189,248,0.2);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.banner-right {
+  width: 80px; height: 80px;
+  background: rgba(56,189,248,0.1);
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  font-size: 36px;
+  color: var(--accent);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* STAT CARDS */
+.stat-card {
+  background: white;
+  border-radius: 16px;
+  padding: 22px;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 16px rgba(15,23,42,0.06);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: background .3s, border .3s;
+}
+
+.stat-icon {
+  width: 50px; height: 50px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.stat-icon.blue   { background: #eff6ff; color: var(--blue); }
+.stat-icon.orange { background: #fff7ed; color: #ea580c; }
+.stat-icon.green  { background: #f0fdf4; color: #16a34a; }
+
+.stat-label { font-size: 12px; color: var(--muted); font-weight: 500; margin: 0 0 4px; }
+.stat-value { font-size: 28px; font-weight: 800; color: var(--navy); line-height: 1; margin: 0; }
+
+/* PANEL CARD */
+.panel-card {
+  background: white;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 20px rgba(15,23,42,0.06);
+  overflow: hidden;
+  transition: background .3s, border .3s;
+}
+
+.panel-head {
+  padding: 18px 22px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: border .3s;
+}
+
+.panel-head i    { font-size: 16px; color: var(--blue); }
+.panel-head span { font-size: 14px; font-weight: 700; color: var(--navy); }
+
+.panel-body { padding: 20px 22px; }
+
+/* QUICK ACTION */
+.action-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: #f8fafc;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s;
+  text-decoration: none;
+  margin-bottom: 10px;
+}
+
+.action-btn:last-child { margin-bottom: 0; }
+
+.action-btn:hover {
+  border-color: var(--blue);
+  background: #eff6ff;
+  color: var(--blue);
+  transform: translateX(4px);
+}
+
+.action-btn .btn-icon {
+  width: 34px; height: 34px;
+  border-radius: 8px;
+  background: white;
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  flex-shrink: 0;
+  transition: all .2s;
+}
+
+.action-btn:hover .btn-icon {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+}
+
+/* ACTIVITY LIST */
+.activity-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid #f1f5f9;
+  transition: border .3s;
+}
+
+.activity-item:last-child { border-bottom: none; }
+
+.act-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.act-dot.yellow { background: #f59e0b; }
+.act-dot.green  { background: #22c55e; }
+.act-dot.blue   { background: var(--blue); }
+
+.act-text { font-size: 13.5px; font-weight: 500; color: var(--text); flex: 1; }
+.act-time { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+
+/* ═══════════════════════
+   DARK MODE
+═══════════════════════ */
+body.dark {
+  background: #0a0f1e;
+  color: #e2e8f0;
+}
+
+body.dark .page-title { color: #f1f5f9; }
+body.dark .page-sub   { color: #64748b; }
+
+body.dark .btn-darkmode {
+  background: #1e293b;
+  border-color: #334155;
+  color: #e2e8f0;
+}
+
+body.dark .btn-darkmode:hover {
+  background: #1e3a8a;
+  border-color: var(--blue);
+  color: #fff;
+}
+
+body.dark .stat-card {
+  background: #1e293b;
+  border-color: #334155;
+  box-shadow: none;
+}
+
+body.dark .stat-value { color: #f1f5f9; }
+body.dark .stat-label { color: #64748b; }
+
+body.dark .stat-icon.blue   { background: rgba(37,99,235,0.15); }
+body.dark .stat-icon.orange { background: rgba(234,88,12,0.15); }
+body.dark .stat-icon.green  { background: rgba(22,163,74,0.15); }
+
+body.dark .panel-card {
+  background: #1e293b;
+  border-color: #334155;
+  box-shadow: none;
+}
+
+body.dark .panel-head { border-bottom-color: #334155; }
+body.dark .panel-head span { color: #f1f5f9; }
+
+body.dark .action-btn {
+  background: #0f172a;
+  border-color: #334155;
+  color: #cbd5e1;
+}
+
+body.dark .action-btn:hover {
+  background: rgba(37,99,235,0.15);
+  border-color: var(--blue);
+  color: #93c5fd;
+}
+
+body.dark .action-btn .btn-icon {
+  background: #1e293b;
+  border-color: #475569;
+  color: #94a3b8;
+}
+
+body.dark .action-btn:hover .btn-icon {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+}
+
+body.dark .activity-item { border-bottom-color: #1e293b; }
+body.dark .act-text { color: #cbd5e1; }
+body.dark .act-time { color: #475569; }
+
+/* LOGOUT */
+.sidebar-bottom {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.btn-logout {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: none;
+  background: rgba(239,68,68,0.1);
+  color: #f87171;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s;
+  text-align: left;
+}
+
+.btn-logout:hover {
+  background: rgba(239,68,68,0.22);
+  color: #fca5a5;
+}
+
+.btn-logout i { font-size: 16px; }
+
+
+/* LOGOUT */
+.sidebar-bottom {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.btn-logout {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: none;
+  background: rgba(239,68,68,0.1);
+  color: #f87171;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s;
+  text-align: left;
+}
+
+.btn-logout:hover {
+  background: rgba(239,68,68,0.22);
+  color: #fca5a5;
+}
+
+.btn-logout i { font-size: 16px; }
+
+
+/* LOGOUT MODAL */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(4px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s;
+}
+
+.modal-overlay.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal-box {
+  background: white;
+  border-radius: 20px;
+  padding: 32px 28px;
+  width: 100%;
+  max-width: 360px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.2);
+  transform: translateY(20px) scale(0.97);
+  transition: transform .25s;
+}
+
+.modal-overlay.show .modal-box {
+  transform: translateY(0) scale(1);
+}
+
+.modal-icon {
+  width: 60px;
+  height: 60px;
+  background: rgba(239,68,68,0.1);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  color: #ef4444;
+  margin: 0 auto 18px;
+}
+
+.modal-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--navy);
+  margin: 0 0 8px;
+}
+
+.modal-desc {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 24px;
+  line-height: 1.6;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-cancel-modal {
+  flex: 1;
+  padding: 11px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: #f8fafc;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s;
+}
+
+.btn-cancel-modal:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+  background: #eff6ff;
+}
+
+.btn-confirm-logout {
+  flex: 1;
+  padding: 11px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .2s;
+  box-shadow: 0 4px 14px rgba(239,68,68,0.35);
+}
+
+.btn-confirm-logout:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(239,68,68,0.4);
+}
+
+/* Dark mode modal */
+body.dark .modal-box {
+  background: #1e293b;
+  border: 1px solid #334155;
+}
+
+body.dark .modal-title { color: #f1f5f9; }
+body.dark .modal-desc  { color: #94a3b8; }
+
+body.dark .btn-cancel-modal {
+  background: #0f172a;
+  border-color: #334155;
+  color: #cbd5e1;
+}
+
+body.dark .btn-cancel-modal:hover {
+  border-color: var(--blue);
+  color: #93c5fd;
+  background: rgba(37,99,235,0.1);
+}
+
+</style>
+</head>
+<body>
+
+
+<!-- LOGOUT MODAL -->
+<div class="modal-overlay" id="logoutModal">
+  <div class="modal-box">
+    <div class="modal-icon"><i class="bi bi-box-arrow-left"></i></div>
+    <p class="modal-title">Yakin mau keluar?</p>
+    <p class="modal-desc">Kamu akan keluar dari sistem dan harus login kembali untuk mengakses dashboard.</p>
+    <div class="modal-actions">
+      <button class="btn-cancel-modal" onclick="closeLogoutModal()">Batal</button>
+      <button class="btn-confirm-logout" onclick="confirmLogout()">Ya, Logout</button>
+    </div>
+  </div>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class=<i class=</i> IT CAMPUS</div>
+  <a href="index.html" class="active"><i class="bi bi-grid-1x2"></i> Dashboard</a>
+  <a href="device.html"><i class="bi bi-laptop"></i> Device</a>
+  <a href="peminjaman.html"><i class="bi bi-journal-check"></i> Peminjaman</a>
+  <a href="pengembalian.html"><i class="bi bi-arrow-return-left"></i> Pengembalian</a>
+  <div class="sidebar-bottom">
+    <button class="btn-logout" onclick="logout()">
+      <i class="bi bi-box-arrow-left"></i> Logout
+    </button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="page-header-left">
+      <div class="page-icon"><i class="bi bi-grid-1x2"></i></div>
+      <div>
+        <h5 class="page-title">Dashboard</h5>
+        <p class="page-sub">Selamat datang kembali</p>
+      </div>
+    </div>
+
+    <!-- TOMBOL DARK MODE -->
+    <button class="btn-darkmode" id="btnDark">
+      <i class="bi bi-moon-fill" id="iconDark"></i>
+      <span id="labelDark">Dark Mode</span>
+    </button>
+  </div>
+
+  <!-- WELCOME BANNER -->
+  <div class="banner">
+    <div class="banner-left">
+      <h2 id="nama">Selamat Datang</h2>
+      <p id="info-sub">Sistem Peminjaman Device IT Kampus</p>
+      <div class="banner-tags">
+        <div class="banner-tag"><i class="bi bi-mortarboard-fill"></i> <span id="kelas">—</span></div>
+        <div class="banner-tag"><i class="bi bi-building"></i> <span id="jurusan">—</span></div>
+      </div>
+    </div>
+    <div class="banner-right">
+      <i class="bi bi-person-circle"></i>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="row g-3 mb-4">
+
+    <div class="col-md-4">
+      <div class="stat-card">
+        <div class="stat-icon blue"><i class="bi bi-laptop"></i></div>
+        <div>
+          <p class="stat-label">Total Device</p>
+          <p class="stat-value">5</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="stat-card">
+        <div class="stat-icon orange"><i class="bi bi-journal-check"></i></div>
+        <div>
+          <p class="stat-label">Sedang Dipinjam</p>
+          <p class="stat-value">2</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="stat-card">
+        <div class="stat-icon green"><i class="bi bi-check-circle"></i></div>
+        <div>
+          <p class="stat-label">Tersedia</p>
+          <p class="stat-value">3</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM PANELS -->
+  <div class="row g-3">
+
+    <!-- Quick Action -->
+    <div class="col-md-5">
+      <div class="panel-card">
+        <div class="panel-head">
+          <i class="bi bi-lightning-charge-fill"></i>
+          <span>Quick Action</span>
+        </div>
+        <div class="panel-body">
+          <a href="peminjaman.html" class="action-btn">
+            <div class="btn-icon"><i class="bi bi-journal-plus"></i></div>
+            Buat Peminjaman Baru
+          </a>
+          <a href="pengembalian.html" class="action-btn">
+            <div class="btn-icon"><i class="bi bi-arrow-return-left"></i></div>
+            Proses Pengembalian
+          </a>
+          <a href="device.html" class="action-btn">
+            <div class="btn-icon"><i class="bi bi-laptop"></i></div>
+            Lihat Daftar Device
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Aktivitas Terbaru -->
+    <div class="col-md-7">
+      <div class="panel-card">
+        <div class="panel-head">
+          <i class="bi bi-clock-history"></i>
+          <span>Aktivitas Terbaru</span>
+        </div>
+        <div class="panel-body">
+
+          <div class="activity-item">
+            <div class="act-dot yellow"></div>
+            <span class="act-text">Kamera sedang dipinjam</span>
+            <span class="act-time">Hari ini</span>
+          </div>
+
+          <div class="activity-item">
+            <div class="act-dot green"></div>
+            <span class="act-text">Infocus tersedia & siap pakai</span>
+            <span class="act-time">Hari ini</span>
+          </div>
+
+          <div class="activity-item">
+            <div class="act-dot blue"></div>
+            <span class="act-text">Kabel HDMI sedang diproses</span>
+            <span class="act-time">Kemarin</span>
+          </div>
+
+          <div class="activity-item">
+            <div class="act-dot green"></div>
+            <span class="act-text">Spidol berhasil dikembalikan</span>
+            <span class="act-time">Kemarin</span>
+          </div>
+
+          <div class="activity-item">
+            <div class="act-dot yellow"></div>
+            <span class="act-text">Kabel Sambung dipinjam</span>
+            <span class="act-time">2 hari lalu</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div><!-- end .main -->
+
+<script>
+  // Data login
+  const nama    = localStorage.getItem('nama');
+  const kelas   = localStorage.getItem('kelas');
+  const jurusan = localStorage.getItem('jurusan');
+
+  if (!nama || !kelas || !jurusan) {
+    window.location.href = 'login.html';
+  }
+
+  document.getElementById('nama').textContent    = 'Selamat Datang, ' + nama + ' 👋';
+  document.getElementById('kelas').textContent   = kelas;
+  document.getElementById('jurusan').textContent = jurusan;
+
+  // Dark Mode
+  const btnDark   = document.getElementById('btnDark');
+  const iconDark  = document.getElementById('iconDark');
+  const labelDark = document.getElementById('labelDark');
+
+  if (localStorage.getItem('darkmode') === 'true') {
+    document.body.classList.add('dark');
+    iconDark.className    = 'bi bi-sun-fill';
+    labelDark.textContent = 'Light Mode';
+  }
+
+  btnDark.addEventListener('click', () => {
+    const isDark = document.body.classList.toggle('dark');
+    localStorage.setItem('darkmode', isDark);
+    iconDark.className    = isDark ? 'bi bi-sun-fill'  : 'bi bi-moon-fill';
+    labelDark.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+  });
+
+  function logout() {
+    document.getElementById('logoutModal').classList.add('show');
+  }
+
+  function closeLogoutModal() {
+    document.getElementById('logoutModal').classList.remove('show');
+  }
+
+  function confirmLogout() {
+    localStorage.removeItem('nama');
+    localStorage.removeItem('kelas');
+    localStorage.removeItem('jurusan');
+    window.location.href = 'login.html';
+  }
+
+  // Tutup modal kalau klik overlay
+  document.getElementById('logoutModal').addEventListener('click', function(e) {
+    if (e.target === this) closeLogoutModal();
+  });
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - IT Campus</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+  --navy:   #0f172a;
+  --navy2:  #1e293b;
+  --blue:   #2563eb;
+  --blue2:  #1d4ed8;
+  --accent: #38bdf8;
+  --border: #e2e8f0;
+  --text:   #1e293b;
+  --muted:  #64748b;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  background: #f0f6ff;
+  color: var(--text);
+}
+
+/* ── LEFT PANEL ───────────────────── */
+.left-panel {
+  width: 45%;
+  background: linear-gradient(160deg, #0f172a 0%, #1e3a8a 60%, #1e293b 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* decorative circles */
+.left-panel::before {
+  content: '';
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(56,189,248,0.12);
+  top: -60px; right: -80px;
+}
+
+.left-panel::after {
+  content: '';
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(56,189,248,0.1);
+  bottom: 40px; left: -50px;
+}
+
+.brand-logo {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: 2px;
+  margin-bottom: 40px;
+}
+
+.brand-logo i { margin-right: 8px; }
+
+.left-illustration {
+  width: 90px;
+  height: 90px;
+  background: rgba(56,189,248,0.12);
+  border-radius: 24px;
+  display: grid;
+  place-items: center;
+  font-size: 42px;
+  color: var(--accent);
+  margin-bottom: 28px;
+  box-shadow: 0 8px 32px rgba(56,189,248,0.15);
+}
+
+.left-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: white;
+  text-align: center;
+  line-height: 1.3;
+  margin-bottom: 12px;
+}
+
+.left-sub {
+  font-size: 13.5px;
+  color: #94a3b8;
+  text-align: center;
+  line-height: 1.7;
+  max-width: 280px;
+}
+
+.left-univ {
+  position: absolute;
+  bottom: 28px;
+  font-size: 11.5px;
+  color: #475569;
+  letter-spacing: .4px;
+  text-align: center;
+}
+
+/* ── RIGHT PANEL ──────────────────── */
+.right-panel {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 32px;
+}
+
+.login-box {
+  width: 100%;
+  max-width: 400px;
+}
+
+.login-box h2 {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.login-box p {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin-bottom: 32px;
+}
+
+/* ── FORM ─────────────────────────── */
+.form-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.input-wrap {
+  position: relative;
+}
+
+.input-wrap i {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  font-size: 15px;
+  pointer-events: none;
+}
+
+.form-control,
+.form-select {
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  padding: 10px 14px 10px 38px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--text);
+  background: #f8fafc;
+  transition: border .2s, box-shadow .2s;
+  width: 100%;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+  background: white;
+  outline: none;
+}
+
+/* ── BUTTON ───────────────────────── */
+.btn-login {
+  width: 100%;
+  padding: 13px;
+  background: linear-gradient(135deg, var(--blue), #0ea5e9);
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  transition: all .25s;
+  box-shadow: 0 6px 20px rgba(37,99,235,0.3);
+  margin-top: 8px;
+}
+
+.btn-login:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(37,99,235,0.4);
+}
+
+.btn-login:active { transform: translateY(0); }
+
+/* ── SWITCH PANEL ─────────────────── */
+.switch-panel {
+  text-align: center;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.switch-text {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.btn-switch-admin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 11px 16px;
+  background: #f0fdf4;
+  border: 1.5px solid #22c55e;
+  border-radius: 10px;
+  color: #16a34a;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s;
+}
+
+.btn-switch-admin:hover {
+  background: #22c55e;
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(34, 197, 94, 0.25);
+}
+
+/* ── ALERT ────────────────────────── */
+.alert-warn {
+  background: #fff7ed;
+  border: 1.5px solid #fed7aa;
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 13px;
+  color: #92400e;
+  display: none;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 18px;
+}
+
+.alert-warn.show { display: flex; }
+
+/* ── RESPONSIVE ───────────────────── */
+@media (max-width: 768px) {
+  .left-panel { display: none; }
+  body { background: white; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- LEFT PANEL -->
+<div class="left-panel">
+  <div class="left-illustration"><i class="bi bi-laptop"></i></div>
+  <h3 class="left-title">Sistem Peminjaman<br>Device IT Kampus</h3>
+  <p class="left-sub">Kelola peminjaman & pengembalian perangkat kampus dengan mudah dan efisien.</p>
+  <div class="left-univ">Universitas Muhammadiyah Sumatera Utara</div>
+</div>
+
+<!-- RIGHT PANEL -->
+<div class="right-panel">
+  <div class="login-box">
+
+    <h2>Selamat Datang </h2>
+    <p>Masuk untuk mengakses sistem peminjaman device</p>
+
+    <!-- Alert -->
+    <div class="alert-warn" id="alertWarn">
+      <i class="bi bi-exclamation-circle-fill"></i>
+      <span id="alertMsg">Lengkapi semua data terlebih dahulu!</span>
+    </div>
+
+    <!-- Nama -->
+    <div class="mb-3">
+      <label class="form-label">Nama Mahasiswa</label>
+      <div class="input-wrap">
+        <i class="bi bi-person"></i>
+        <input type="text" id="nama" class="form-control" placeholder="Masukkan nama lengkap">
+      </div>
+    </div>
+
+    <!-- Kelas -->
+    <div class="mb-3">
+      <label class="form-label">Kelas</label>
+      <div class="input-wrap">
+        <i class="bi bi-mortarboard"></i>
+        <input type="text" id="kelas" class="form-control" placeholder="Contoh: B1">
+      </div>
+    </div>
+
+    <!-- Jurusan -->
+    <div class="mb-4">
+      <label class="form-label">Jurusan</label>
+      <div class="input-wrap">
+        <i class="bi bi-building"></i>
+        <select id="jurusan" class="form-select">
+          <option value=""> Pilih Jurusan Kamu </option>
+          <option>Teknologi Informasi</option>
+          <option>Sistem Informasi</option>
+          <option>Sains Data</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn-login" onclick="login()">
+      <i class="bi bi-box-arrow-in-right"></i>
+      Masuk Dashboard
+    </button>
+
+    <!-- Switch to Admin -->
+    <div class="switch-panel">
+      <p class="switch-text">Akses sebagai Administrator?</p>
+      <button class="btn-switch-admin" onclick="switchToAdmin()">
+        <i class="bi bi-shield-fill-check"></i>
+        Login sebagai Admin
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<script src="../api.js"></script>
+<script>
+// Cek jika sudah login
+if (localStorage.getItem('nama') && localStorage.getItem('kelas') && localStorage.getItem('jurusan')) {
+  window.location.href = 'index.html';
+}
+
+async function login() {
+  const nama    = document.getElementById('nama').value.trim();
+  const kelas   = document.getElementById('kelas').value.trim();
+  const jurusan = document.getElementById('jurusan').value;
+  const alert   = document.getElementById('alertWarn');
+  const msg     = document.getElementById('alertMsg');
+  const btn     = document.querySelector('.btn-login');
+
+  if (!nama || !kelas || !jurusan) {
+    msg.textContent = 'Lengkapi semua data kamu terlebih dahulu!';
+    alert.classList.add('show');
+    return;
+  }
+
+  if (nama.length < 2) {
+    msg.textContent = 'Nama minimal 2 karakter!';
+    alert.classList.add('show');
+    return;
+  }
+
+  alert.classList.remove('show');
+  
+  // Loading state
+  btn.disabled = true;
+  btn.innerHTML = '<i class="bi bi-arrow-clockwise spin"></i> Memproses...';
+
+  try {
+    // Login via API
+    const response = await api.loginUser(nama, kelas, jurusan);
+    
+    if (response.success) {
+      // Simpan data user
+      localStorage.setItem('nama', nama);
+      localStorage.setItem('kelas', kelas);
+      localStorage.setItem('jurusan', jurusan);
+      
+      btn.innerHTML = '<i class="bi bi-check-circle-fill"></i> Login Berhasil!';
+      btn.style.background = '#10b981';
+      
+      setTimeout(() => {
+        window.location.href = 'index.html';
+      }, 1500);
+    } else {
+      throw new Error(response.message || 'Login gagal');
+    }
+  } catch (error) {
+    console.error('Login error:', error);
+    msg.textContent = 'Terjadi kesalahan: ' + error.message;
+    alert.classList.add('show');
+    
+    // Reset button
+    btn.disabled = false;
+    btn.innerHTML = '<i class="bi bi-box-arrow-in-right"></i> Masuk Dashboard';
+    btn.style.background = '';
+  }
+}
+
+// Hide alert on input
+['nama','kelas','jurusan'].forEach(id => {
+  document.getElementById(id).addEventListener('input', () => {
+    document.getElementById('alertWarn').classList.remove('show');
+  });
+});
+
+// Enter key handler
+document.addEventListener('keypress', function(e) {
+  if (e.key === 'Enter') {
+    login();
+  }
+});
+
+// Switch to Admin
+function switchToAdmin() {
+  window.location.href = '../Admin/login-admin.html';
+}
+</script>
+
+</body>
+</html>

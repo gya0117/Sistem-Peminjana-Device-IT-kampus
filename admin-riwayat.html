@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Riwayat Pinjam - IT Campus Admin</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy:   #0f172a; --blue: #2563eb; --purple: #7c3aed;
+  --accent: #38bdf8; --border: #e2e8f0; --text: #1e293b; --muted: #64748b;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; background: #f0f6ff; color: var(--text); transition: background .3s, color .3s; }
+
+.sidebar { position: fixed; width: 240px; height: 100vh; background: var(--navy); padding: 28px 20px; display: flex; flex-direction: column; gap: 4px; border-right: 1px solid rgba(255,255,255,0.05); z-index: 100; }
+.logo { font-size: 17px; font-weight: 800; color: var(--accent); letter-spacing: 1.5px; text-align: center; padding: 10px 0 6px; }
+.admin-pill { display: flex; align-items: center; justify-content: center; gap: 5px; background: rgba(124,58,237,0.2); border: 1px solid rgba(124,58,237,0.3); color: #a78bfa; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 20px; margin-bottom: 20px; }
+.sidebar-divider { font-size: 10px; font-weight: 700; color: #334155; letter-spacing: 1px; text-transform: uppercase; padding: 8px 14px 4px; margin-top: 6px; }
+.sidebar a { display: flex; align-items: center; gap: 10px; color: #94a3b8; text-decoration: none; padding: 11px 14px; border-radius: 10px; font-size: 14px; font-weight: 500; transition: all .2s; }
+.sidebar a:hover { background: rgba(37,99,235,0.18); color: #fff; }
+.sidebar a.active { background: var(--purple); color: #fff; box-shadow: 0 4px 14px rgba(124,58,237,0.35); }
+.sidebar a i { font-size: 16px; }
+.sidebar-bottom { margin-top: auto; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.08); }
+.btn-logout { display: flex; align-items: center; gap: 10px; width: 100%; padding: 11px 14px; border-radius: 10px; background: none; border: none; cursor: pointer; color: #f87171; font-size: 14px; font-weight: 500; font-family: inherit; transition: all .2s; }
+.btn-logout:hover { background: rgba(239,68,68,0.12); color: #fca5a5; }
+
+.main { margin-left: 240px; padding: 36px 32px; min-height: 100vh; }
+
+.page-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+.page-header-left { display: flex; align-items: center; gap: 14px; }
+.page-icon { width: 46px; height: 46px; background: linear-gradient(135deg, var(--purple), #4f46e5); border-radius: 12px; display: grid; place-items: center; font-size: 20px; color: white; box-shadow: 0 6px 16px rgba(124,58,237,0.3); flex-shrink: 0; }
+.page-title { font-size: 20px; font-weight: 800; color: var(--navy); margin: 0; transition: color .3s; }
+.page-sub   { font-size: 13px; color: var(--muted); margin: 2px 0 0; }
+
+.btn-darkmode { display: flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 10px; border: 1.5px solid var(--border); background: white; color: var(--text); font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s; box-shadow: 0 2px 8px rgba(15,23,42,0.06); }
+.btn-darkmode:hover { border-color: var(--purple); color: var(--purple); background: #f5f3ff; }
+
+.stat-card { background: white; border-radius: 16px; padding: 20px 22px; border: 1px solid var(--border); box-shadow: 0 4px 16px rgba(15,23,42,0.06); display: flex; align-items: center; gap: 14px; transition: background .3s, border .3s; }
+.stat-icon { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-size: 20px; flex-shrink: 0; }
+.stat-icon.blue   { background: #eff6ff; color: var(--blue); }
+.stat-icon.orange { background: #fff7ed; color: #ea580c; }
+.stat-icon.green  { background: #f0fdf4; color: #16a34a; }
+.stat-label { font-size: 12px; color: var(--muted); font-weight: 500; margin: 0 0 3px; }
+.stat-value { font-size: 24px; font-weight: 800; color: var(--navy); line-height: 1; margin: 0; transition: color .3s; }
+
+.table-card { background: white; border-radius: 18px; border: 1px solid var(--border); box-shadow: 0 4px 24px rgba(15,23,42,0.07); overflow: hidden; transition: background .3s, border .3s; }
+
+.table-head { background: linear-gradient(135deg, #0f172a 0%, #2e1065 100%); padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: gap; gap: 12px; }
+.table-head-left { display: flex; align-items: center; gap: 10px; }
+.table-head-left i { font-size: 16px; color: #a78bfa; }
+.table-head-left span { font-size: 14px; font-weight: 700; color: white; }
+
+.search-wrap { position: relative; }
+.search-wrap i { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: 14px; }
+.search-wrap input { padding: 8px 14px 8px 34px; border-radius: 9px; border: 1.5px solid #334155; background: rgba(255,255,255,0.07); color: white; font-family: inherit; font-size: 13px; width: 210px; transition: border .2s; }
+.search-wrap input::placeholder { color: #475569; }
+.search-wrap input:focus { outline: none; border-color: #a78bfa; }
+
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+thead tr { background: #f8fafc; border-bottom: 2px solid var(--border); }
+thead th { padding: 13px 18px; font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; white-space: nowrap; }
+tbody tr { border-bottom: 1px solid #f1f5f9; transition: background .15s; }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: #faf5ff; }
+tbody td { padding: 13px 18px; font-size: 13.5px; color: var(--text); vertical-align: middle; }
+
+.badge-dipinjam { display: inline-flex; align-items: center; gap: 5px; background: #fff7ed; color: #c2410c; padding: 4px 11px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+.badge-kembali  { display: inline-flex; align-items: center; gap: 5px; background: #dcfce7; color: #166534; padding: 4px 11px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+
+/* STATUS TOGGLE BUTTON */
+.btn-toggle-status {
+  background: none; border: 1.5px solid var(--border); cursor: pointer;
+  padding: 5px 12px; border-radius: 8px; font-size: 12px; font-weight: 600;
+  font-family: inherit; transition: all .2s; color: var(--muted);
+}
+.btn-toggle-status:hover { border-color: #16a34a; color: #16a34a; background: #f0fdf4; }
+
+.empty-state { text-align: center; padding: 60px 20px; color: var(--muted); }
+.empty-state i { font-size: 48px; color: #cbd5e1; margin-bottom: 14px; display: block; }
+.empty-state h6 { font-size: 15px; font-weight: 700; color: var(--text); margin: 0 0 6px; }
+
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); z-index: 999; display: none; justify-content: center; align-items: center; }
+.modal-overlay.show { display: flex; }
+.modal-box { background: white; border-radius: 20px; padding: 32px; width: 360px; text-align: center; box-shadow: 0 24px 60px rgba(0,0,0,0.2); animation: popIn .25s ease; }
+@keyframes popIn { from { transform: scale(.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.modal-icon { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; font-size: 26px; margin: 0 auto 16px; }
+.modal-box h5 { font-size: 18px; font-weight: 800; color: var(--navy); margin: 0 0 8px; }
+.modal-box p  { font-size: 13.5px; color: var(--muted); margin: 0 0 24px; }
+.modal-actions { display: flex; gap: 10px; }
+.btn-cancel { flex: 1; padding: 11px; border-radius: 10px; border: 1.5px solid var(--border); background: white; color: var(--text); font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.btn-confirm-logout { flex: 1; padding: 11px; border-radius: 10px; border: none; background: #dc2626; color: white; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+
+/* TOAST */
+.toast-wrap { position: fixed; top: 28px; right: 28px; z-index: 9999; display: flex; flex-direction: column; gap: 12px; pointer-events: none; }
+.toast-notif { display: flex; align-items: flex-start; gap: 14px; background: white; border-radius: 14px; padding: 14px 18px; min-width: 300px; box-shadow: 0 12px 40px rgba(15,23,42,0.18); border-left: 4px solid #22c55e; pointer-events: all; position: relative; opacity: 0; transform: translateX(60px); transition: opacity .35s ease, transform .35s ease; }
+.toast-notif.show { opacity: 1; transform: translateX(0); }
+.toast-notif.hide { opacity: 0; transform: translateX(60px); }
+.toast-icon { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; font-size: 16px; }
+.toast-title { font-size: 13px; font-weight: 700; color: var(--navy); margin: 0 0 2px; }
+.toast-msg   { font-size: 12px; color: var(--muted); margin: 0; }
+.toast-close { margin-left: auto; background: none; border: none; color: #94a3b8; cursor: pointer; font-size: 15px; padding: 0; align-self: center; }
+.toast-bar { position: absolute; bottom: 0; left: 0; height: 3px; border-radius: 0 0 0 14px; width: 100%; animation: shrink 3.5s linear forwards; }
+@keyframes shrink { from { width:100%; } to { width:0%; } }
+
+body.dark { background: #0a0f1e; color: #e2e8f0; }
+body.dark .page-title { color: #f1f5f9; }
+body.dark .btn-darkmode { background: #1e293b; border-color: #334155; color: #e2e8f0; }
+body.dark .stat-card { background: #1e293b; border-color: #334155; box-shadow: none; }
+body.dark .stat-value { color: #f1f5f9; }
+body.dark .stat-icon.blue   { background: rgba(37,99,235,0.15); }
+body.dark .stat-icon.orange { background: rgba(234,88,12,0.15); }
+body.dark .stat-icon.green  { background: rgba(22,163,74,0.15); }
+body.dark .table-card { background: #1e293b; border-color: #334155; box-shadow: none; }
+body.dark thead tr { background: #0f172a; border-bottom-color: #334155; }
+body.dark tbody tr { border-bottom-color: #1e293b; }
+body.dark tbody tr:hover { background: #160b2e; }
+body.dark tbody td { color: #cbd5e1; }
+body.dark .btn-toggle-status { border-color: #334155; color: #94a3b8; }
+body.dark .modal-box { background: #1e293b; }
+body.dark .modal-box h5 { color: #f1f5f9; }
+body.dark .btn-cancel { background: #0f172a; border-color: #334155; color: #cbd5e1; }
+body.dark .toast-notif { background: #1e293b; }
+body.dark .toast-title { color: #f1f5f9; }
+</style>
+</head>
+<body>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- MODAL LOGOUT -->
+<div class="modal-overlay" id="modalLogout">
+  <div class="modal-box">
+    <div class="modal-icon" style="background:#fee2e2;color:#dc2626"><i class="bi bi-box-arrow-right"></i></div>
+    <h5>Konfirmasi Logout</h5>
+    <p>Yakin ingin keluar dari Admin Panel?</p>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Batal</button>
+      <button class="btn-confirm-logout" onclick="confirmLogout()">Ya, Logout</button>
+    </div>
+  </div>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="logo"><i class="bi bi-cpu me-1"></i> IT CAMPUS</div>
+  <div class="admin-pill"><i class="bi bi-shield-fill-check"></i> Administrator</div>
+  <div class="sidebar-divider">Menu</div>
+  <a href="admin-dashboard.html"><i class="bi bi-grid-1x2"></i> Dashboard</a>
+  <a href="admin-device.html"><i class="bi bi-laptop"></i> Kelola Device</a>
+  <a href="admin-riwayat.html" class="active"><i class="bi bi-clock-history"></i> Riwayat Pinjam</a>
+  <div class="sidebar-bottom">
+    <button class="btn-logout" onclick="showModal()"><i class="bi bi-box-arrow-right"></i> Logout</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <div class="page-header">
+    <div class="page-header-left">
+      <div class="page-icon"><i class="bi bi-clock-history"></i></div>
+      <div>
+        <h5 class="page-title">Riwayat Peminjaman</h5>
+        <p class="page-sub">Semua aktivitas peminjaman mahasiswa</p>
+      </div>
+    </div>
+    <button class="btn-darkmode" id="btnDark">
+      <i class="bi bi-moon-fill" id="iconDark"></i>
+      <span id="labelDark">Dark Mode</span>
+    </button>
+  </div>
+
+  <!-- STATS -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <div class="stat-card">
+        <div class="stat-icon blue"><i class="bi bi-journal-text"></i></div>
+        <div><p class="stat-label">Total Peminjaman</p><p class="stat-value" id="statTotal">0</p></div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="stat-card">
+        <div class="stat-icon orange"><i class="bi bi-hourglass-split"></i></div>
+        <div><p class="stat-label">Masih Dipinjam</p><p class="stat-value" id="statAktif">0</p></div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="stat-card">
+        <div class="stat-icon green"><i class="bi bi-check2-circle"></i></div>
+        <div><p class="stat-label">Sudah Dikembalikan</p><p class="stat-value" id="statKembali">0</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-card">
+    <div class="table-head">
+      <div class="table-head-left">
+        <i class="bi bi-table"></i>
+        <span>Data Semua Peminjaman</span>
+      </div>
+      <div class="search-wrap">
+        <i class="bi bi-search"></i>
+        <input type="text" id="searchInput" placeholder="Cari nama / device..." oninput="renderTable()">
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Nama</th>
+            <th>Kelas</th>
+            <th>Jurusan</th>
+            <th>Device</th>
+            <th>Tanggal</th>
+            <th>Status</th>
+            <th>Ubah Status</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+      <div class="empty-state" id="emptyState" style="display:none">
+        <i class="bi bi-inbox"></i>
+        <h6>Belum ada data peminjaman</h6>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  if (!localStorage.getItem('adminLoggedIn')) window.location.href = 'login-admin.html';
+
+  function getData() { return JSON.parse(localStorage.getItem('peminjaman')) || []; }
+  function saveData(d) { localStorage.setItem('peminjaman', JSON.stringify(d)); }
+
+  function formatDate(str) {
+    if (!str) return '-';
+    return new Date(str).toLocaleDateString('id-ID', { day:'2-digit', month:'short', year:'numeric' });
+  }
+
+  function renderTable() {
+    const keyword = document.getElementById('searchInput').value.toLowerCase();
+    const data    = getData();
+    const filtered = data.filter(d =>
+      d.nama.toLowerCase().includes(keyword) ||
+      d.device.toLowerCase().includes(keyword)
+    );
+
+    document.getElementById('statTotal').textContent   = data.length;
+    document.getElementById('statAktif').textContent   = data.filter(d => d.status === 'Dipinjam').length;
+    document.getElementById('statKembali').textContent = data.filter(d => d.status === 'Dikembalikan').length;
+
+    const tbody = document.getElementById('tableBody');
+    const empty = document.getElementById('emptyState');
+
+    if (filtered.length === 0) {
+      tbody.innerHTML = '';
+      empty.style.display = 'block';
+      return;
+    }
+
+    empty.style.display = 'none';
+    tbody.innerHTML = filtered.map((d, i) => {
+      const realIdx = data.indexOf(d);
+      return `
+        <tr>
+          <td style="color:var(--muted);font-weight:600">${i+1}</td>
+          <td style="font-weight:600">${d.nama}</td>
+          <td>${d.kelas}</td>
+          <td>${d.jurusan}</td>
+          <td><span style="display:inline-flex;align-items:center;gap:6px"><i class="bi bi-laptop" style="color:var(--purple)"></i>${d.device}</span></td>
+          <td>${formatDate(d.tanggal)}</td>
+          <td>
+            ${d.status === 'Dipinjam'
+              ? `<span class="badge-dipinjam"><i class="bi bi-hourglass-split" style="font-size:10px"></i> Dipinjam</span>`
+              : `<span class="badge-kembali"><i class="bi bi-check-circle-fill" style="font-size:10px"></i> Dikembalikan</span>`
+            }
+          </td>
+          <td>
+            ${d.status === 'Dipinjam'
+              ? `<button class="btn-toggle-status" onclick="tandaiKembali(${realIdx})"><i class="bi bi-arrow-return-left"></i> Tandai Kembali</button>`
+              : `<span style="font-size:12px;color:var(--muted)">—</span>`
+            }
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function tandaiKembali(idx) {
+    const data = getData();
+    data[idx].status = 'Dikembalikan';
+    saveData(data);
+    showToast('Status Diperbarui', `${data[idx].device} ditandai sudah dikembalikan.`, 'success');
+    renderTable();
+  }
+
+  function showToast(title, msg, type = 'success') {
+    const wrap = document.getElementById('toastWrap');
+    const cfg = {
+      success: { border: '#22c55e', bg: '#dcfce7', icon: '#16a34a', cls: 'bi-check-circle-fill' },
+    };
+    const c = cfg[type];
+    const toast = document.createElement('div');
+    toast.className = 'toast-notif';
+    toast.style.borderLeftColor = c.border;
+    toast.innerHTML = `
+      <div class="toast-icon" style="background:${c.bg};color:${c.icon}"><i class="bi ${c.cls}"></i></div>
+      <div><p class="toast-title">${title}</p><p class="toast-msg">${msg}</p></div>
+      <button class="toast-close" onclick="dismissToast(this)"><i class="bi bi-x"></i></button>
+      <div class="toast-bar" style="background:${c.border}"></div>
+    `;
+    wrap.appendChild(toast);
+    requestAnimationFrame(() => requestAnimationFrame(() => toast.classList.add('show')));
+    const timer = setTimeout(() => dismissToast(toast.querySelector('.toast-close')), 3800);
+    toast.dataset.timer = timer;
+  }
+
+  function dismissToast(btn) {
+    const toast = btn.closest('.toast-notif');
+    clearTimeout(toast.dataset.timer);
+    toast.classList.remove('show'); toast.classList.add('hide');
+    setTimeout(() => toast.remove(), 400);
+  }
+
+  // Dark Mode
+  const btnDark   = document.getElementById('btnDark');
+  const iconDark  = document.getElementById('iconDark');
+  const labelDark = document.getElementById('labelDark');
+
+  if (localStorage.getItem('darkmode') === 'true') {
+    document.body.classList.add('dark');
+    iconDark.className    = 'bi bi-sun-fill';
+    labelDark.textContent = 'Light Mode';
+  }
+
+  btnDark.addEventListener('click', () => {
+    const isDark = document.body.classList.toggle('dark');
+    localStorage.setItem('darkmode', isDark);
+    iconDark.className    = isDark ? 'bi bi-sun-fill'  : 'bi bi-moon-fill';
+    labelDark.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+  });
+
+  function showModal()  { document.getElementById('modalLogout').classList.add('show'); }
+  function closeModal() { document.getElementById('modalLogout').classList.remove('show'); }
+  function confirmLogout() { localStorage.removeItem('adminLoggedIn'); window.location.href = 'login-admin.html'; }
+  document.getElementById('modalLogout').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
+
+  renderTable();
+</script>
+
+</body>
+</html>
